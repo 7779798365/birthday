@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #fdbb2d); /* 🎨 Blue to golden gradient */
+      color: #fff;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 4rem;
+      margin-top: 50px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #fff, 0 0 30px #ffd700; }
+      to   { text-shadow: 0 0 30px #fff, 0 0 50px #ffea00; }
+    }
+
+    #countdownTimer {
+      font-size: 2rem;
+      margin: 20px 0;
+      font-weight: 600;
+    }
+
+    button {
+      background: #fdbb2d; /* golden button */
+      border: none;
+      padding: 15px 30px;
+      margin: 15px;
+      font-size: 1.2rem;
+      color: #1e3c72;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #ffd700;
+    }
+
+    #surpriseMessage {
+      font-size: 2rem;
+      margin-top: 30px;
+      font-weight: 600;
+      display: none;
+      animation: popIn 1s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday Brother 🎉</h1>
+  <p id="countdownTimer">Loading countdown...</p>
+
+  <button id="musicBtn">🎵 Play Music</button>
+  <button id="surpriseBtn">🎁 Open Your Surprise!</button>
+
+  <div id="surpriseMessage">✨ Wishing you the happiest Birthday, brother! You’re the best! ✨</div>
+
+  <!-- Audio in the SAME folder -->
+  <audio id="bgMusic" loop>
+    <source src="happy-birthday-266285.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <footer>Made with ❤️ for my awesome brother’s birthday!</footer>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // MUSIC PLAYER
+    const musicBtn = document.getElementById('musicBtn');
+    const bgMusic = document.getElementById('bgMusic');
+
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "🎵 Play Music";
+      }
+    });
+
+    // CONFETTI
+    function launchConfetti() {
+      const duration = 3 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    // SURPRISE
+    document.getElementById('surpriseBtn').addEventListener('click', () => {
+      const surprise = document.getElementById('surpriseMessage');
+      surprise.style.display = 'block';
+      launchConfetti();
+    });
+
+    // COUNTDOWN TIMER
+    function startCountdown() {
+      // Birthday is October 3
+      const nextBirthday = new Date(new Date().getFullYear(), 9, 3);
+
+      const now = new Date();
+      if (now > nextBirthday) {
+        nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+      }
+
+      const timer = document.getElementById('countdownTimer');
+
+      setInterval(() => {
+        const currentTime = new Date().getTime();
+        const distance = nextBirthday.getTime() - currentTime;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        if (distance > 0) {
+          timer.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        } else {
+          timer.textContent = "🎉 It's your Birthday Today, Brother! 🎉";
+        }
+      }, 1000);
+    }
+
+    startCountdown();
+  </script>
+
+</body>
+</html>
